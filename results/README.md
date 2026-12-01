@@ -57,3 +57,15 @@ Charades/QV ablation and video-only arm runs were executed on a second
 instance whose results will be appended here once it is back online. The
 published paper numbers are computed from all seeds as stated in the
 manuscript.
+
+## Module naming
+
+Archived launch scripts and configs were produced with the original
+`boundary_mamba` package. The same code is published twice:
+
+- `boundary_mamba/` at the repository root — the original package names, so
+  archived commands work verbatim (`python -m boundary_mamba.train_qv_retrieval`).
+- `e2d_vtg/` — the cleaned release with renamed modules
+  (`e2d_vtg.train_qvhighlights`, `e2d_vtg.train_activitynet`, ...).
+
+Checkpoints load in either package. See the main README for the module mapping.

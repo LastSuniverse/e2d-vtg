@@ -202,3 +202,28 @@ videos remain governed by their respective benchmark licenses.
 ## Citation
 
 Citation information will be added after public release of the paper.
+
+## Legacy experiment package (`boundary_mamba/`)
+
+The original experiment code was developed as the `boundary_mamba` package.
+Archived run `config.json` files and the launch scripts under
+`results/environment/` therefore invoke it directly, e.g.
+`python -m boundary_mamba.train_qv_retrieval`. The public `e2d_vtg` package is
+the cleaned release of the same code with renamed modules; both entry points
+are fully functional and the archived checkpoints load in either package.
+
+| `boundary_mamba` (original) | `e2d_vtg` (public) |
+|---|---|
+| `retrieval_refine.py` | `detector.py` |
+| `train_qv_retrieval.py` | `train_qvhighlights.py` |
+| `train_retrieval_refine.py` | `train_charades.py` |
+| `train_anet.py` (training instance) | `train_activitynet.py` |
+| `unified_metrics.py` | `metrics.py` |
+| `eval_retrieval_checkpoint.py` | `eval_checkpoint.py` |
+
+Note: the module-ablation variants (`no_refinement`, `no_offset`, `no_tef`,
+`no_multiscale`) were exposed by the deployed trainers on the training
+instances; each archived run's `config.json` records the exact flag values
+used. The vendored snapshot in this directory is the base package without
+those flags; the deployed trainer files will be added to this repository once
+the training instance is back online.

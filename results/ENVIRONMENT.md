@@ -1,4 +1,4 @@
-﻿# Reproduction environment
+# Reproduction environment
 
 All archived runs were trained in the environment described below.
 
@@ -35,7 +35,7 @@ The exact full package freeze of the training environment is in
 QVHighlights joint seeds (archived `results_qv_qvretrieval_seed*_20261101`):
 
 ```bash
-python -u -m e2d_vtg.train_qvhighlights \
+python -u -m e2d_vtg.train_qvhighlights   # or: boundary_mamba.train_qv_retrieval (original names, see main README) \
   --train-jsonl official_train_available.jsonl \
   --eval-jsonl highlight_val_release.jsonl \
   --train-video-cache cache/uvcom_joint/qvhighlights/train/video \
